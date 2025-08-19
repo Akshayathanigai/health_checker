@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Health Checker</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url("https://image.slidesdocs.com/responsive-images/slides/2-green-knowledge-and-nutrition-will-exercise-to-prevent-obesity-promote-health-powerpoint-background_8d753dd048__960_540.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      
+    }
+
+    @keyframes bgShift {
+      0% { background: linear-gradient(135deg, #d0f0f7, #fceabb); }
+      100% { background: linear-gradient(135deg, #fceabb, #d0f0f7); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    input {
+      padding: 10px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #00bcd4;
+      box-shadow: 0 0 5px rgba(0,188,212,0.5);
+    }
+
+    button {
+      padding: 12px;
+      width: 100%;
+      background-color: #00bcd4;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #0097a7;
+      transform: scale(1.02);
+    }
+
+    .result {
+      background: #fff3e0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      animation: fadeIn 0.6s ease;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Health & Diet Checker</h2>
+  <label>Age: <input type="number" id="age" required></label>
+  <label>Height (cm): <input type="number" id="height" required></label>
+  <label>Weight (kg): <input type="number" id="weight" required></label>
+  <button onclick="checkHealth()">Check My Health</button>
+
+  <div class="result" id="output"></div>
+
+  <script>
+    function checkHealth() {
+      const age = parseInt(document.getElementById('age').value);
+      const height = parseFloat(document.getElementById('height').value);
+      const weight = parseFloat(document.getElementById('weight').value);
+      const output = document.getElementById('output');
+
+      if (!age || !height || !weight) {
+        output.innerHTML = "Please fill in all fields.";
+        return;
+      }
+
+      const heightM = height / 100;
+      const bmi = weight / (heightM * heightM);
+      const bmiFixed = bmi.toFixed(2);
+
+      let status = "";
+      let foods = "";
+      if (bmi < 18.5) {
+        status = "Underweight";
+        foods = "🥜 Nuts, 🥑 Avocados, 🍚 Rice, 🍗 Chicken, 🍳 Eggs";
+      } else if (bmi >= 18.5 && bmi < 24.9) {
+        status = "Normal Weight";
+        foods = "🥦 Vegetables, 🍎 Fruits, 🐟 Fish, 🍚 Whole Grains, 🥛 Milk";
+      } else if (bmi >= 25 && bmi < 29.9) {
+        status = "Overweight";
+        foods = "🥗 Salads, 🍎 Fruits, 🥒 Cucumber, 🌾 Oats, 🧘‍♀️ Low-fat foods";
+      } else {
+        status = "Obese";
+        foods = "🍲 Soups, 🥗 Leafy greens, 🧘‍♂️ Avoid fried and sugary items";
+      }
+
+      const minIdealWeight = (18.5 * heightM * heightM).toFixed(1);
+      const maxIdealWeight = (24.9 * heightM * heightM).toFixed(1);
+
+      output.innerHTML = `
+        <strong>Your BMI:</strong> ${bmiFixed}<br>
+        <strong>Status:</strong> ${status}<br>
+        <strong>Ideal Weight Range:</strong> ${minIdealWeight}kg - ${maxIdealWeight}kg<br>
+        <strong>Suggested Foods:</strong> ${foods}
+      `;
+    }
+  </script>
+
+</body>
+</html>
